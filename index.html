@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cognitive Load Check</title>
+<style>
+  :root { --ink:#0D1B2A; --cream:#F5EFE3; --muted:#55606B; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  header { padding:28px 20px 8px; }
+  h1 { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:34px; line-height:1.05; margin:0 0 8px; }
+  .sub { color:var(--muted); font-size:16px; line-height:1.4; margin:0; }
+  .alert { margin:18px 16px; padding:18px 16px 20px; border-top:3px solid var(--ink); }
+  .alert h2 { font-size:15px; letter-spacing:2px; text-transform:uppercase; margin:0 0 4px; }
+  .alert p { margin:0 0 12px; color:var(--muted); font-size:15px; }
+  .grid { display:grid; grid-template-columns:repeat(9,1fr); gap:6px; }
+  button { font:inherit; font-size:20px; font-weight:600; padding:14px 0; border:2px solid var(--ink); background:transparent; color:var(--ink); border-radius:10px; }
+  button.on { background:var(--ink); color:var(--cream); }
+  .scale { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:6px; }
+  .status { font-size:14px; margin-top:10px; min-height:18px; }
+  footer { padding:8px 20px 40px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>How hard is your brain working?</h1>
+  <p class="sub">After each alert, tap how much mental effort it took. 1 = very, very low · 9 = very, very high. Anonymous.</p>
+</header>
+<main id="alerts"></main>
+<footer>HAD5747 · Cognitive Load Theory · You can change an answer by tapping again.</footer>
+<script>
+  var TOPIC = "had5747-clt-7f3k9q2xw8";
+  var ENDPOINT = "https://ntfy.sh/" + TOPIC;
+  var cid;
+  try { cid = localStorage.getItem("clt-cid"); } catch (e) {}
+  if (!cid) {
+    cid = Math.random().toString(36).slice(2, 12);
+    try { localStorage.setItem("clt-cid", cid); } catch (e) {}
+  }
+  var labels = ["Alert 1", "Alert 2", "Alert 3"];
+  var main = document.getElementById("alerts");
+  labels.forEach(function (label, i) {
+    var a = i + 1;
+    var box = document.createElement("section");
+    box.className = "alert";
+    var h = document.createElement("h2"); h.textContent = label; box.appendChild(h);
+    var p = document.createElement("p"); p.textContent = "Rate your mental effort"; box.appendChild(p);
+    var grid = document.createElement("div"); grid.className = "grid"; box.appendChild(grid);
+    var scale = document.createElement("div"); scale.className = "scale";
+    var lo = document.createElement("span"); lo.textContent = "very low";
+    var hi = document.createElement("span"); hi.textContent = "very high";
+    scale.appendChild(lo); scale.appendChild(hi); box.appendChild(scale);
+    var status = document.createElement("div"); status.className = "status"; box.appendChild(status);
+    var saved = null;
+    try { saved = localStorage.getItem("clt-a" + a); } catch (e) {}
+    for (var v = 1; v <= 9; v++) {
+      (function (v) {
+        var b = document.createElement("button");
+        b.textContent = v;
+        if (String(v) === saved) b.className = "on";
+        b.addEventListener("click", function () {
+          Array.prototype.forEach.call(grid.children, function (c) { c.className = ""; });
+          b.className = "on";
+          status.textContent = "Sending…";
+          fetch(ENDPOINT, { method: "POST", body: JSON.stringify({ a: a, v: v, c: cid }) })
+            .then(function (r) {
+              if (!r.ok) throw new Error(r.status);
+              status.textContent = "Got it: " + v;
+              try { localStorage.setItem("clt-a" + a, String(v)); } catch (e) {}
+            })
+            .catch(function () { status.textContent = "Didn’t send. Tap again, or hold up fingers."; });
+        });
+        grid.appendChild(b);
+      })(v);
+    }
+    main.appendChild(box);
+  });
+</script>
+</body>
+</html>
