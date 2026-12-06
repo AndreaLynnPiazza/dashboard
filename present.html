@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Demo · Cognitive Load</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Inter:wght@400;600&display=swap">
+<style>
+  :root { --ink:#0D1B2A; --cream:#F5EFE3; --muted:#BAC2CC; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--ink); color:var(--cream); font-family:Inter,-apple-system,"Segoe UI",Arial,sans-serif; overflow:hidden; cursor:default; }
+  .screen { position:absolute; inset:0; padding:6vh 7vw; display:none; flex-direction:column; justify-content:center; gap:3.5vh; }
+  .screen.on { display:flex; }
+  .hdr { position:absolute; top:3.5vh; left:7vw; right:7vw; display:flex; justify-content:space-between; font-size:1.3vw; letter-spacing:.15em; color:var(--muted); }
+  .eyebrow { font-size:1.35vw; font-weight:600; letter-spacing:.2em; }
+  h1 { font-family:Fraunces,Georgia,serif; font-weight:400; font-size:4.2vw; line-height:1.05; margin:0; letter-spacing:-.02em; }
+  .muted { color:var(--muted); }
+  .big { font-size:2.1vw; line-height:1.4; margin:0; }
+  .join { display:flex; gap:6vw; align-items:center; }
+  .join img { width:30vh; height:30vh; border-radius:14px; }
+  .phone { background:var(--cream); color:var(--ink); border-radius:28px; padding:5vh 4vw; width:min(70vw,1300px); align-self:center; }
+  .phone .app { font-size:1.25vw; font-weight:600; letter-spacing:.15em; color:#55606B; margin-bottom:2vh; }
+  .phone .msg { font-size:2.5vw; line-height:1.38; margin:0; }
+  .rate { align-self:center; font-size:1.7vw; font-weight:600; border:2px solid var(--cream); border-radius:999px; padding:1.4vh 2.4vw; display:flex; gap:1.5vw; align-items:center; }
+  .count { color:var(--muted); font-weight:400; }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:4vw; }
+  .col h2 { font-size:1.2vw; letter-spacing:.2em; margin:0 0 1vh; padding-top:1.2vh; border-top:2px solid var(--muted); font-weight:600; }
+  .mean { font-family:Fraunces,Georgia,serif; font-size:5.5vw; line-height:1; }
+  .n { color:var(--muted); font-size:1.2vw; margin:.8vh 0 2vh; }
+  .bars { display:flex; align-items:flex-end; gap:.5vw; height:24vh; }
+  .bar { flex:1; background:var(--cream); border-radius:4px 4px 0 0; min-height:2px; transition:height .4s; }
+  .axis { display:flex; gap:.5vw; margin-top:.6vh; }
+  .axis span { flex:1; text-align:center; font-size:1vw; color:var(--muted); }
+  .take { display:grid; grid-template-columns:1fr 1fr; gap:4vw; margin-top:1vh; }
+  .take p { margin:0; font-size:1.45vw; line-height:1.45; color:var(--muted); }
+  .take b { color:var(--cream); }
+  .nav { position:absolute; bottom:3vh; left:7vw; right:7vw; display:flex; justify-content:space-between; font-size:1vw; color:#5C6B7C; letter-spacing:.1em; }
+  .live { color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="hdr"><span>HAD5747 · COGNITIVE LOAD THEORY</span><span class="live" id="live">CONNECTING…</span></div>
+
+<section class="screen on">
+  <p class="eyebrow">LIVE DEMO · JOIN NOW</p>
+  <div class="join">
+    <img src="qr.png" alt="QR code to the voting page">
+    <div>
+      <h1>Scan to rate your mental effort</h1>
+      <p class="big muted" style="margin-top:2vh">1 = very, very low · 9 = very, very high</p>
+      <p class="big" style="margin-top:2vh">andrealynnpiazza.github.io/dashboard</p>
+    </div>
+  </div>
+</section>
+
+<section class="screen">
+  <p class="eyebrow">ALERT 1 OF 3 · 8:04 AM</p>
+  <div class="phone"><div class="app">HEART FAILURE MONITORING APP</div>
+    <p class="msg">Il suo peso è aumentato rispetto a ieri. Per favore, chiami l’ambulatorio oggi e non salti la dose del pomeriggio.</p></div>
+  <div class="rate">What would you do? Rate Alert 1 on your phone <span class="count" data-a="1"></span></div>
+</section>
+
+<section class="screen">
+  <p class="eyebrow">ALERT 2 OF 3 · 8:04 AM</p>
+  <div class="phone"><div class="app">HEART FAILURE MONITORING APP</div>
+    <p class="msg">Your weight has gone up since yesterday. Please call the clinic today, and don’t skip your afternoon dose.</p></div>
+  <div class="rate">Rate Alert 2 on your phone <span class="count" data-a="2"></span></div>
+</section>
+
+<section class="screen">
+  <p class="eyebrow">ALERT 3 OF 3 · 8:04 AM</p>
+  <div class="phone"><div class="app">HEART FAILURE MONITORING APP</div>
+    <p class="msg">Your weight is up since yesterday and higher than last week. If you are also more short of breath lying flat, or your ankles are more swollen, and you already took this morning’s dose, call the clinic today. If not, recheck tomorrow.</p></div>
+  <div class="rate">What would you do? Rate Alert 3 on your phone <span class="count" data-a="3"></span></div>
+</section>
+
+<section class="screen">
+  <p class="eyebrow">YOUR MENTAL EFFORT, LIVE</p>
+  <div class="cols" id="cols"></div>
+</section>
+
+<section class="screen">
+  <p class="eyebrow">WHAT YOUR RATINGS SHOW</p>
+  <h1>Two ways to raise the load</h1>
+  <div class="take">
+    <p><b>Alert 1 vs 2: same message, different language.</b> The task didn’t change, the presentation did. For a patient reading in a second language, the system creates this extraneous load.</p>
+    <p><b>Alert 2 vs 3: same language, more to juggle.</b> More pieces had to be held together at once. That is intrinsic load, and it depends on what the patient already knows.</p>
+  </div>
+</section>
+
+<div class="nav"><span>← → or click to move · F for full screen</span><span id="pos"></span></div>
+
+<script>
+  var TOPIC = "had5747-clt-7f3k9q2xw8";
+  var screens = document.querySelectorAll(".screen"), cur = 0;
+  var pos = document.getElementById("pos");
+  function show(i) {
+    cur = Math.max(0, Math.min(screens.length - 1, i));
+    screens.forEach(function (s, k) { s.className = "screen" + (k === cur ? " on" : ""); });
+    pos.textContent = (cur + 1) + " / " + screens.length;
+  }
+  document.addEventListener("keydown", function (e) {
+    if (["ArrowRight", "PageDown", " ", "Enter"].indexOf(e.key) >= 0) { e.preventDefault(); show(cur + 1); }
+    else if (["ArrowLeft", "PageUp", "Backspace"].indexOf(e.key) >= 0) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === "f" || e.key === "F") { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function(){}); else document.exitFullscreen(); }
+    else if (e.key === "r" || e.key === "R") { reset(); }
+  });
+  document.addEventListener("click", function (e) { show(e.clientX < window.innerWidth / 3 ? cur - 1 : cur + 1); });
+
+  // Votes: only those cast after this page was opened (or after pressing R) are counted.
+  var since = Math.floor(Date.now() / 1000) - 60;
+  try { var saved = Number(localStorage.getItem("clt-reset") || 0); if (saved > since) since = saved; } catch (e) {}
+  var votes = {1:{}, 2:{}, 3:{}}, view = {};
+  var cols = document.getElementById("cols");
+  [1,2,3].forEach(function (a) {
+    var col = document.createElement("div"); col.className = "col";
+    var h = document.createElement("h2"); h.textContent = "ALERT " + a; col.appendChild(h);
+    var mean = document.createElement("div"); mean.className = "mean"; mean.textContent = "–"; col.appendChild(mean);
+    var n = document.createElement("div"); n.className = "n"; col.appendChild(n);
+    var bars = document.createElement("div"); bars.className = "bars"; col.appendChild(bars);
+    var axis = document.createElement("div"); axis.className = "axis"; col.appendChild(axis);
+    var list = [];
+    for (var v = 1; v <= 9; v++) {
+      var b = document.createElement("div"); b.className = "bar"; bars.appendChild(b); list.push(b);
+      var s = document.createElement("span"); s.textContent = v; axis.appendChild(s);
+    }
+    view[a] = { mean: mean, n: n, bars: list };
+    cols.appendChild(col);
+  });
+  function render() {
+    [1,2,3].forEach(function (a) {
+      var counts = [0,0,0,0,0,0,0,0,0], sum = 0, total = 0;
+      Object.keys(votes[a]).forEach(function (c) { var v = votes[a][c]; counts[v-1]++; sum += v; total++; });
+      var max = Math.max.apply(null, counts.concat([1]));
+      view[a].bars.forEach(function (b, i) { b.style.height = Math.max(2, Math.round(100 * counts[i] / max)) + "%"; });
+      view[a].mean.textContent = total ? (sum / total).toFixed(1) : "–";
+      view[a].n.textContent = total + (total === 1 ? " response" : " responses");
+      var c = document.querySelector('.count[data-a="' + a + '"]');
+      if (c) c.textContent = total ? "· " + total + " in" : "";
+    });
+  }
+  function reset() {
+    since = Math.floor(Date.now() / 1000);
+    try { localStorage.setItem("clt-reset", String(since)); } catch (e) {}
+    votes = {1:{}, 2:{}, 3:{}}; render();
+  }
+  function take(msg) {
+    if (!msg || msg.event !== "message" || msg.time < since) return;
+    var d; try { d = JSON.parse(msg.message); } catch (e) { return; }
+    var a = Number(d.a), v = Number(d.v), c = String(d.c || "").slice(0, 20);
+    if (!(a >= 1 && a <= 3 && v >= 1 && v <= 9 && v % 1 === 0 && c)) return;
+    votes[a][c] = v; render();
+  }
+  var live = document.getElementById("live");
+  var es = new EventSource("https://ntfy.sh/" + TOPIC + "/sse?since=12h");
+  es.onopen = function () { live.textContent = "● LIVE"; };
+  es.onerror = function () { live.textContent = "RECONNECTING…"; };
+  es.onmessage = function (e) { try { take(JSON.parse(e.data)); } catch (err) {} };
+  show(0); render();
+</script>
+</body>
+</html>
