@@ -3,161 +3,449 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live Demo · Cognitive Load</title>
+<title>Who Carries the Load? · Cognitive Load Theory</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Inter:wght@400;600&display=swap">
 <style>
-  :root { --ink:#0D1B2A; --cream:#F5EFE3; --muted:#BAC2CC; }
-  * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; background:var(--ink); color:var(--cream); font-family:Inter,-apple-system,"Segoe UI",Arial,sans-serif; overflow:hidden; cursor:default; }
-  .screen { position:absolute; inset:0; padding:6vh 7vw; display:none; flex-direction:column; justify-content:center; gap:3.5vh; }
-  .screen.on { display:flex; }
-  .hdr { position:absolute; top:3.5vh; left:7vw; right:7vw; display:flex; justify-content:space-between; font-size:1.3vw; letter-spacing:.15em; color:var(--muted); }
-  .eyebrow { font-size:1.35vw; font-weight:600; letter-spacing:.2em; }
-  h1 { font-family:Fraunces,Georgia,serif; font-weight:400; font-size:4.2vw; line-height:1.05; margin:0; letter-spacing:-.02em; }
-  .muted { color:var(--muted); }
-  .big { font-size:2.1vw; line-height:1.4; margin:0; }
-  .join { display:flex; gap:6vw; align-items:center; }
-  .join img { width:30vh; height:30vh; border-radius:14px; }
-  .phone { background:var(--cream); color:var(--ink); border-radius:28px; padding:5vh 4vw; width:min(70vw,1300px); align-self:center; }
-  .phone .app { font-size:1.25vw; font-weight:600; letter-spacing:.15em; color:#55606B; margin-bottom:2vh; }
-  .phone .msg { font-size:2.5vw; line-height:1.38; margin:0; }
-  .rate { align-self:center; font-size:1.7vw; font-weight:600; border:2px solid var(--cream); border-radius:999px; padding:1.4vh 2.4vw; display:flex; gap:1.5vw; align-items:center; }
-  .count { color:var(--muted); font-weight:400; }
-  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:4vw; }
-  .col h2 { font-size:1.2vw; letter-spacing:.2em; margin:0 0 1vh; padding-top:1.2vh; border-top:2px solid var(--muted); font-weight:600; }
-  .mean { font-family:Fraunces,Georgia,serif; font-size:5.5vw; line-height:1; }
-  .n { color:var(--muted); font-size:1.2vw; margin:.8vh 0 2vh; }
-  .bars { display:flex; align-items:flex-end; gap:.5vw; height:24vh; }
-  .bar { flex:1; background:var(--cream); border-radius:4px 4px 0 0; min-height:2px; transition:height .4s; }
-  .axis { display:flex; gap:.5vw; margin-top:.6vh; }
-  .axis span { flex:1; text-align:center; font-size:1vw; color:var(--muted); }
-  .take { display:grid; grid-template-columns:1fr 1fr; gap:4vw; margin-top:1vh; }
-  .take p { margin:0; font-size:1.45vw; line-height:1.45; color:var(--muted); }
-  .take b { color:var(--cream); }
-  .nav { position:absolute; bottom:3vh; left:7vw; right:7vw; display:flex; justify-content:space-between; font-size:1vw; color:#5C6B7C; letter-spacing:.1em; }
-  .live { color:var(--muted); }
+:root {
+  --ink: #0D1B2A;
+  --light: #F5EFE3;
+  --card: #F5EFE3;
+  --line: #0D1B2A;
+  --muted: #47505C;
+  --muted-dark: #BAC2CC;
+  --accent: #0D1B2A;
+  --accent-light: #F5EFE3;
+  --blue: #0D1B2A;
+}
+section {
+  background: var(--light);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  padding: 128px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  
+}
+section::before { content: "HAD5747 · COGNITIVE LOAD THEORY"; position: absolute; left: 128px; top: 56px; width: 900px; font-size: 24px; letter-spacing: 2px; }
+section::after { content: attr(data-n); position: absolute; right: 128px; top: 56px; width: 120px; text-align: right; font-size: 24px; letter-spacing: 2px; }
+section.dark { background: var(--ink); color: var(--light); }
+h1 { font-family: 'Fraunces', Georgia, serif; font-size: 184px; font-weight: 400; line-height: 0.92; letter-spacing: -5px; }
+h2 { font-family: 'Fraunces', Georgia, serif; font-size: 72px; font-weight: 400; line-height: 1.02; letter-spacing: -1.5px; }
+h3 { font-size: 30px; font-weight: 600; line-height: 1.2; letter-spacing: 1px; text-transform: uppercase; }
+p { font-size: 30px; line-height: 1.45; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: var(--ink); }
+.dark .eyebrow { color: var(--light); }
+.lead { font-size: 38px; line-height: 1.35; }
+.muted { color: var(--muted); }
+.dark .muted { color: var(--muted-dark); }
+.cards { display: flex; gap: 48px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.card { flex: 1; border-top: 3px solid var(--ink); padding: 24px 0 0; display: flex; flex-direction: column; gap: 14px; }
+.card .body { font-size: 27px; line-height: 1.45; color: var(--muted); }
+.card .tag { font-size: 24px; font-weight: 600; letter-spacing: 2px; color: var(--ink); }
+.card .tag.blue { color: var(--ink); }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); letter-spacing: 1px; }
+.dark .foot { color: var(--muted-dark); }
+.letters { font-family: 'Inter', Arial, sans-serif; font-size: 112px; font-weight: 600; letter-spacing: 18px; color: var(--light); }
+.chunk { font-family: 'Fraunces', Georgia, serif; font-size: 104px; font-weight: 400; color: var(--light); }
+.phone { background: var(--light); color: var(--ink); border-radius: 28px; padding: 56px 64px; display: flex; flex-direction: column; gap: 24px; width: 1200px; box-sizing: border-box; }
+.phone .app { font-size: 24px; font-weight: 600; letter-spacing: 2px; color: var(--muted); }
+.phone .msg { font-size: 44px; line-height: 1.35; }
+.rate { font-size: 30px; font-weight: 600; color: var(--light); border: 2px solid var(--light); padding: 16px 32px; border-radius: 999px; align-self: flex-start; }
+.step { display: flex; gap: 32px; align-items: flex-start; border-top: 2px solid var(--ink); padding-top: 14px; }
+.dark .step { border-top: 2px solid var(--muted-dark); }
+.step .yr { font-family: 'Fraunces', Georgia, serif; font-size: 36px; width: 180px; flex-shrink: 0; line-height: 1.2; }
+.step p { font-size: 29px; }
+.qr { width: 360px; height: 360px; border: 3px dashed var(--muted-dark); border-radius: 20px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 32px; }
+.qr p { font-size: 26px; text-align: center; color: var(--muted-dark); }
+.refs p { font-size: 24px; line-height: 1.35; }
+.cut { position: absolute; object-fit: contain; }
+
+html, body { margin:0; height:100%; background:#0D1B2A; overflow:hidden; }
+h1, h2, h3, p, ul, ol { margin:0; }
+#stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform-origin:center center; }
+#stage > section { position:absolute; left:0; top:0; width:1920px; height:1080px; overflow:hidden; }
+#stage > section:not(.active) { display:none !important; }
+.cols { display:grid; grid-template-columns:repeat(3,1fr); gap:80px; margin-top:24px; }
+.col h2.al { font-family:Inter,Arial,sans-serif; font-size:24px; letter-spacing:4px; font-weight:600; margin:0 0 12px; padding-top:16px; border-top:2px solid #BAC2CC; }
+.mean { font-family:Fraunces,Georgia,serif; font-size:120px; line-height:1; }
+.n { color:#BAC2CC; font-size:26px; margin:10px 0 28px; }
+.bars { display:flex; align-items:flex-end; gap:10px; height:300px; }
+.bar { flex:1; background:#F5EFE3; border-radius:4px 4px 0 0; min-height:3px; transition:height .4s; }
+.axis { display:flex; gap:10px; margin-top:8px; }
+.axis span { flex:1; text-align:center; font-size:24px; color:#BAC2CC; }
+.count { font-weight:400; color:#BAC2CC; }
+#live-dot { position:fixed; right:14px; bottom:10px; font:12px Inter,Arial,sans-serif; letter-spacing:1px; color:#5C6B7C; z-index:5; }
+#hint { position:fixed; left:14px; bottom:10px; font:12px Inter,Arial,sans-serif; color:#5C6B7C; z-index:5; transition:opacity 1s; }
+body.notes { overflow:auto; background:#111; color:#eee; font-family:Inter,Arial,sans-serif; }
+body.notes #stage, body.notes #live-dot, body.notes #hint { display:none; }
+#np { display:none; padding:28px 36px; }
+body.notes #np { display:block; }
+#np .meta { display:flex; justify-content:space-between; color:#9aa; font-size:16px; }
+#np h1 { font-family:Inter,Arial,sans-serif; font-size:30px; line-height:1.2; letter-spacing:0; margin:10px 0 18px; font-weight:600; color:#eee; }
+#np .note { font-size:22px; line-height:1.5; white-space:pre-wrap; }
+#np .next { color:#9aa; font-size:16px; margin-top:26px; border-top:1px solid #333; padding-top:12px; }
+#np .btns { margin-top:20px; display:flex; gap:12px; }
+#np button { font:inherit; font-size:18px; padding:10px 22px; background:#222; color:#eee; border:1px solid #555; border-radius:8px; }
 </style>
 </head>
 <body>
-<div class="hdr"><span>HAD5747 · COGNITIVE LOAD THEORY</span><span class="live" id="live">CONNECTING…</span></div>
+<div id="stage">
+<section data-n="01" id="cover" style="justify-content:flex-end;align-items:flex-end">
+<img class="cut" src="hand3.png" alt="Grayscale hands holding and lifting a small stack" style="left:0px;top:120px;width:860px;height:910px">
+<h1 style="text-align:right;width:1100px">Who carries the load?</h1>
+<p class="lead muted" style="text-align:right;width:900px">Cognitive Load Theory and the systems we build in health informatics</p>
+<p style="font-size:26px;letter-spacing:2px;text-align:right">ANDREA PIAZZA · DECEMBER 7, 2026</p>
 
-<section class="screen on">
-  <p class="eyebrow">LIVE DEMO · JOIN NOW</p>
-  <div class="join">
-    <img src="qr.png" alt="QR code to the voting page">
-    <div>
-      <h1>Scan to rate your mental effort</h1>
-      <p class="big muted" style="margin-top:2vh">1 = very, very low · 9 = very, very high</p>
-      <p class="big" style="margin-top:2vh">andrealynnpiazza.github.io/dashboard</p>
-    </div>
-  </div>
 </section>
+<section data-n="02" id="poll" class="dark" style="flex-direction:row;align-items:center;gap:96px">
+<div class="col" style="flex:1">
+<p class="eyebrow">HOW YOU’LL TAKE PART</p>
+<h2>Three times today, rate your mental effort</h2>
+<p class="lead muted">1 = very, very low effort · 9 = very, very high effort</p>
+<p class="muted">This is the Paas (1992) scale, the most common way cognitive load is measured. Today you are the study participants. No phone? Hold up fingers.</p>
+</div>
+<div class="col" style="align-items:center;gap:16px"><img src="qr.png" alt="QR code linking to the live effort poll" style="width:400px;height:400px;border-radius:16px"><p style="font-size:24px;letter-spacing:1px">andrealynnpiazza.github.io/dashboard</p></div>
 
-<section class="screen">
-  <p class="eyebrow">ALERT 1 OF 3 · 8:04 AM</p>
-  <div class="phone"><div class="app">HEART FAILURE MONITORING APP</div>
-    <p class="msg">Il suo peso è aumentato rispetto a ieri. Per favore, chiami l’ambulatorio oggi e non salti la dose del pomeriggio.</p></div>
-  <div class="rate">What would you do? Rate Alert 1 on your phone <span class="count" data-a="1"></span></div>
 </section>
+<section data-n="03" id="memorize" class="dark">
+<p class="eyebrow">DEMO 1 · YOU HAVE 5 SECONDS</p>
+<div id="cd" style="position:absolute;left:128px;top:260px;width:1664px;height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center">
+<div id="cd-letters" style="font-family:Inter,Arial,sans-serif;font-weight:600;font-size:112px;letter-spacing:18px;transition:opacity .3s">TTCUHNCBCRBCLCBO</div>
+<div style="width:900px;height:8px;background:#2A3A4D;border-radius:4px;overflow:hidden"><div id="cd-fill" style="height:100%;width:100%;background:#F5EFE3;transform-origin:left"></div></div>
+<div id="cd-count" style="font-family:Fraunces,Georgia,serif;font-size:96px;line-height:1">5</div>
+<div id="cd-msg" style="font-size:40px;color:#BAC2CC">Memorize these letters in order</div>
+</div>
 
-<section class="screen">
-  <p class="eyebrow">ALERT 2 OF 3 · 8:04 AM</p>
-  <div class="phone"><div class="app">HEART FAILURE MONITORING APP</div>
-    <p class="msg">Your weight has gone up since yesterday. Please call the clinic today, and don’t skip your afternoon dose.</p></div>
-  <div class="rate">Rate Alert 2 on your phone <span class="count" data-a="2"></span></div>
 </section>
+<section data-n="04" id="chunks" class="dark">
+<p class="eyebrow">DEMO 1 · REVEAL</p>
+<div style="display:flex;gap:56px;justify-content:center">
+<p class="chunk">TTC</p><p class="chunk">UHN</p><p class="chunk">CBC</p><p class="chunk">RBC</p><p class="chunk">LCBO</p>
+</div>
+<div class="cards">
+<div class="col" style="flex:1"><h3>Working memory</h3><p class="muted">Holds only about 4 new chunks at once (Cowan, 2001), down from Miller’s (1956) 7 ± 2.</p></div>
+<div class="col" style="flex:1"><h3>Long-term memory</h3><p class="muted">Stores schemas. If you live in Toronto, 16 letters became 5 familiar chunks.</p></div>
+</div>
+<p class="lead">The same task carried a different load depending on what you already knew.</p>
 
-<section class="screen">
-  <p class="eyebrow">ALERT 3 OF 3 · 8:04 AM</p>
-  <div class="phone"><div class="app">HEART FAILURE MONITORING APP</div>
-    <p class="msg">Your weight is up since yesterday and higher than last week. If you are also more short of breath lying flat, or your ankles are more swollen, and you already took this morning’s dose, call the clinic today. If not, recheck tomorrow.</p></div>
-  <div class="rate">What would you do? Rate Alert 3 on your phone <span class="count" data-a="3"></span></div>
 </section>
+<section data-n="05" id="origins">
+<p class="eyebrow">HISTORICAL ORIGINS</p>
+<h2>Born in 1980s Australia, from a puzzle about problem solving</h2>
+<div class="cards">
+<div class="card"><p class="tag">THE CONTEXT</p><p class="body">The cognitive revolution: Miller’s (1956) limits on short-term memory, and Chase &amp; Simon’s (1973) chess studies showing that experts see board patterns, not single pieces.</p></div>
+<div class="card"><p class="tag">THE PUZZLE</p><p class="body">John Sweller noticed that students could solve practice problems by working backward from the goal, yet learned very little from doing it.</p></div>
+<div class="card"><p class="tag">THE CLAIM</p><p class="body">Problem solving uses up working memory that would otherwise go to building schemas. Studying worked examples can teach more (Sweller, 1988).</p></div>
+</div>
 
-<section class="screen">
-  <p class="eyebrow">YOUR MENTAL EFFORT, LIVE</p>
-  <div class="cols" id="cols"></div>
 </section>
+<section data-n="06" id="concepts">
+<p class="eyebrow">KEY CONCEPTS AND ASSUMPTIONS</p>
+<h2>Three loads compete for one small workspace</h2>
+<div class="cards">
+<div class="card"><p class="tag">INTRINSIC</p><h3>The task itself</h3><p class="body">Set by element interactivity: how many pieces must be held together at once. Depends on what the person already knows.</p></div>
+<div class="card"><p class="tag">EXTRANEOUS</p><h3>How it’s presented</h3><p class="body">Load added by design: layout, wording, language, interruptions. The part designers can remove.</p></div>
+<div class="card"><p class="tag">GERMANE</p><h3>Building schemas</h3><p class="body">Effort that goes into learning. Later folded into intrinsic load (Kalyuga, 2011).</p></div>
+</div>
+<p class="muted">Assumptions: working memory is limited and fairly fixed; long-term memory is effectively unlimited; the loads add up, and when the total passes capacity, performance and learning fail.</p>
 
-<section class="screen">
-  <p class="eyebrow">WHAT YOUR RATINGS SHOW</p>
-  <h1>Two ways to raise the load</h1>
-  <div class="take">
-    <p><b>Alert 1 vs 2: same message, different language.</b> The task didn’t change, the presentation did. For a patient reading in a second language, the system creates this extraneous load.</p>
-    <p><b>Alert 2 vs 3: same language, more to juggle.</b> More pieces had to be held together at once. That is intrinsic load, and it depends on what the patient already knows.</p>
-  </div>
 </section>
+<section data-n="07" id="evolution">
+<p class="eyebrow">EVOLUTION OF THE THEORY</p>
+<h2>From one finding to a family of design effects</h2>
+<div class="col">
+<div class="step"><p class="yr">1988</p><p>Problem solving and the worked-example effect (Sweller)</p></div>
+<div class="step"><p class="yr">1990s</p><p>Split-attention and modality effects: integrate text with diagrams, and split information across eyes and ears (Chandler &amp; Sweller, 1991; Mousavi et al., 1995)</p></div>
+<div class="step"><p class="yr">2003</p><p>Expertise reversal: support that helps novices slows experts down (Kalyuga et al., 2003)</p></div>
+<div class="step"><p class="yr">2010–11</p><p>Germane load reworked after criticism; two load types, not three (Kalyuga, 2011)</p></div>
+<div class="step"><p class="yr">2018–19</p><p>Collaborative CLT, where groups share the load, and evolutionary grounding (Kirschner et al., 2018; Sweller et al., 2019)</p></div>
+</div>
+<p class="muted">Related theories: 4C/ID instructional design (van Merriënboer) and Mayer’s multimedia learning theory.</p>
 
-<div class="nav"><span>← → or click to move · F for full screen</span><span id="pos"></span></div>
+</section>
+<section data-n="08" id="alert1" class="dark" style="align-items:center;justify-content:center">
+<p class="eyebrow" style="align-self:flex-start">DEMO 2 · ALERT 1 OF 3</p>
+<div class="phone">
+<p class="app">HEART FAILURE MONITORING APP · TODAY 8:04 AM</p>
+<p class="msg">Il suo peso è aumentato rispetto a ieri. Per favore, chiami l’ambulatorio oggi e non salti la dose del pomeriggio.</p>
+</div>
+<p class="rate">What would you do? Now rate it on your phone, 1–9 <span class="count" data-a="1"></span></p>
 
+</section>
+<section data-n="09" id="alert2" class="dark" style="align-items:center;justify-content:center">
+<p class="eyebrow" style="align-self:flex-start">DEMO 2 · ALERT 2 OF 3</p>
+<div class="phone">
+<p class="app">HEART FAILURE MONITORING APP · TODAY 8:04 AM</p>
+<p class="msg">Your weight has gone up since yesterday. Please call the clinic today, and don’t skip your afternoon dose.</p>
+</div>
+<p class="rate">Rate it on your phone, 1–9 <span class="count" data-a="2"></span></p>
+
+</section>
+<section data-n="10" id="alert3" class="dark" style="align-items:center;justify-content:center">
+<p class="eyebrow" style="align-self:flex-start">DEMO 2 · ALERT 3 OF 3</p>
+<div class="phone">
+<p class="app">HEART FAILURE MONITORING APP · TODAY 8:04 AM</p>
+<p class="msg">Your weight is up since yesterday and higher than last week. If you are also more short of breath lying flat, or your ankles are more swollen, and you already took this morning’s dose, call the clinic today. If not, recheck tomorrow.</p>
+</div>
+<p class="rate">What would you do? Rate it on your phone, 1–9 <span class="count" data-a="3"></span></p>
+
+</section>
+<section data-n="11" id="live" class="dark">
+<p class="eyebrow">YOUR MENTAL EFFORT, LIVE</p>
+<div class="cols" id="cols"></div>
+
+</section>
+<section data-n="12" id="results">
+<p class="eyebrow">WHAT YOUR RATINGS SHOW</p>
+<h2>Two ways to raise the load</h2>
+<div class="cards">
+<div class="card"><p class="tag">ALERT 1 VS ALERT 2</p><h3>Same message, different language</h3><p class="body">Effort rose because of how the message was presented to you. For a patient reading in a second language, the system creates this extraneous load.</p></div>
+<div class="card"><p class="tag blue">ALERT 2 VS ALERT 3</p><h3>Same language, more to juggle</h3><p class="body">Effort rose because more pieces had to be held together. That is intrinsic load, and it depends on what the patient already knows.</p></div>
+</div>
+<p class="lead">CLT predicts both. It also tells a designer which one they can fix.</p>
+
+</section>
+<section data-n="13" id="splitatt">
+<p class="eyebrow">COMPETING LOADS · THE SPLIT-ATTENTION EFFECT</p>
+<h2>When information competes for the same workspace</h2>
+<div class="cards">
+<div class="card"><p class="tag">SPLIT FORMAT</p><p class="body">“Status: R2. See key below.” The patient holds the code in mind while searching the screen for what R2 means. The searching is extraneous load.</p></div>
+<div class="card"><p class="tag">INTEGRATED FORMAT</p><p class="body">“Your weight is up. Call the clinic today.” Meaning and action sit together, so working memory goes to the decision (Chandler &amp; Sweller, 1991).</p></div>
+<div class="card"><p class="tag">COMPETING TASKS</p><p class="body">Clinicians answer alerts while charting, talking and being interrupted. Each task draws on the same limited capacity, so loads add up.</p></div>
+</div>
+<p class="lead">Modality effect: splitting information across eyes and ears can ease the load (Mousavi et al., 1995), which is one reason voice prompts may help some patients.</p>
+
+</section>
+<section data-n="14" id="evidence">
+<p class="eyebrow">EMPIRICAL FINDINGS</p>
+<h2>Strong design effects, contested constructs</h2>
+<div class="cards">
+<div class="card"><p class="tag blue">SUPPORTS THE THEORY</p><p class="body">Worked-example, split-attention and modality effects replicated in many controlled experiments, in classrooms and in health professions training (van Merriënboer &amp; Sweller, 2010).</p><p class="body">Expertise reversal confirmed the prediction that the right design depends on prior knowledge.</p></div>
+<div class="card"><p class="tag">CHALLENGES IT</p><p class="body">Germane load can explain any result after the fact, which makes the theory hard to falsify (de Jong, 2010).</p><p class="body">Load is mostly measured with one self-report item, and the three types are hard to measure separately (Leppink et al., 2013).</p></div>
+</div>
+
+</section>
+<section data-n="15" id="hinow">
+<p class="eyebrow">CLT IN HEALTH INFORMATICS TODAY</p>
+<h2>Mostly about clinicians, mostly measured after the fact</h2>
+<div class="cards">
+<div class="card"><p class="tag">CLINICIANS</p><p class="body">EHR design framed as extraneous load that contributes to overload and burnout (Asgari et al., 2024).</p></div>
+<div class="card"><p class="tag">TRAINING</p><p class="body">Simulation and clinical teaching designed with CLT principles (van Merriënboer &amp; Sweller, 2010).</p></div>
+<div class="card"><p class="tag">PATIENTS</p><p class="body">Small usability studies of patient health record apps using NASA-TLX workload scores (Pachunka et al., 2019; Zayim et al., 2023).</p></div>
+</div>
+<p class="lead">A gap: I found almost no work applying CLT to patients using remote monitoring at home.</p>
+
+</section>
+<section data-n="16" id="hinext">
+<p class="eyebrow">HOW IT CAN BE APPLIED</p>
+<h2>Multilingual remote patient monitoring</h2>
+<p class="muted">Medly, UHN’s heart failure telemonitoring program: patients enter weight, blood pressure and symptoms each day and get automated self-care instructions (Seto et al., 2012; Ware et al., 2020).</p>
+<div class="cards">
+<div class="card"><p class="tag">A TESTABLE PREDICTION</p><p class="body">Instructions in the patient’s preferred language lower rated effort and raise correct action on alerts.</p></div>
+<div class="card"><p class="tag blue">WHAT WOULD COUNT AGAINST IT</p><p class="body">Effort drops, but patients don’t act correctly more often. Then load isn’t the reason language matters.</p></div>
+<div class="card"><p class="tag">A DESIGN IDEA</p><p class="body">Adapt instructions to experience: fuller steps for new patients, short prompts for experienced ones (expertise reversal).</p></div>
+</div>
+
+</section>
+<section data-n="17" id="capacity" style="justify-content:center">
+<img class="cut" src="hand18.png" alt="A grayscale hand balancing a full bowl" style="left:1160px;top:620px;width:760px;height:436px">
+<p class="eyebrow">A CLINICIAN’S CHALLENGE TO ONE ASSUMPTION</p>
+<h2>Is working memory capacity really fixed?</h2>
+<p class="muted" style="width:940px">In my counseling practice, clients with ADHD, traumatic brain injury, autism, or who are outside their window of tolerance because of PTSD, can’t answer questions asked the usual way. I change how I phrase and order questions, and how the tools I build for them work, or they shut down.</p>
+<p style="width:940px">CLT treats capacity as stable. Stress, trauma state and neurotype suggest it moves, and a patient checking symptoms at home is often stressed.</p>
+
+</section>
+<section data-n="18" id="connect">
+<p class="eyebrow">HOW CLT CONNECTS TO THIS TERM’S THEORIES</p>
+<h2>Load shows up in almost everything we’ve heard</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px 48px">
+<div class="card"><p class="tag">ATTENTION · JUNOH</p><p class="body">Attention decides what gets into working memory. CLT picks up from there.</p></div>
+<div class="card"><p class="tag">DISTRIBUTED COGNITION · ABHISHEK</p><p class="body">Load can be offloaded onto tools, records and teammates. CLT stops at the skull.</p></div>
+<div class="card"><p class="tag">INFORMATION FORAGING · NATALIE</p><p class="body">People abandon a source when finding things costs too much. Extraneous load is that cost.</p></div>
+<div class="card"><p class="tag">TAM AND UTAUT · VICTORINE</p><p class="body">Perceived ease of use and effort expectancy are, in effect, self-reported load.</p></div>
+<div class="card"><p class="tag">TASK-TECHNOLOGY FIT · OBINNA</p><p class="body">A poor fit between tool and task shows up as extra load on the user.</p></div>
+<div class="card"><p class="tag">SHANNON–WEAVER · AMIRHOSSEIN</p><p class="body">A bad translation is noise in the channel, and decoding noise takes working memory.</p></div>
+</div>
+
+</section>
+<section data-n="19" id="checklist">
+<p class="eyebrow">THE TAKEAWAY</p>
+<h2>Five questions to ask of any health system you build</h2>
+<div class="col" style="gap:20px">
+<div class="step"><p class="yr">01</p><p>Is the meaning right next to the code, number or alert? <span class="muted">(split attention)</span></p></div>
+<div class="step"><p class="yr">02</p><p>Does a new user get more support than an expert? <span class="muted">(expertise reversal)</span></p></div>
+<div class="step"><p class="yr">03</p><p>Is it in the language the person thinks in? <span class="muted">(extraneous load)</span></p></div>
+<div class="step"><p class="yr">04</p><p>What else is the person doing when this arrives? <span class="muted">(competing loads)</span></p></div>
+<div class="step"><p class="yr">05</p><p>Did we test it with someone tired, scared or stressed? <span class="muted">(capacity isn’t fixed)</span></p></div>
+</div>
+
+</section>
+<section data-n="20" id="discuss" class="dark">
+<p class="eyebrow">DISCUSSION · TURN TO A NEIGHBOUR FOR 2 MINUTES</p>
+<h2>Pick one question</h2>
+<div class="col" style="gap:32px">
+<div class="step"><p class="yr">1</p><p class="lead">Think of a system you used this week: Quercus, ACORN, an EHR, a patient portal. Where is the extraneous load, and who pays for it?</p></div>
+<div class="step"><p class="yr">2</p><p class="lead">Germane load can explain both success and failure. Is CLT still a useful theory if part of it can’t be falsified?</p></div>
+<div class="step"><p class="yr">3</p><p class="lead">In remote monitoring, should the system adapt to each patient’s language, expertise and stress, or should we train patients to the system?</p></div>
+</div>
+
+</section>
+<section data-n="21" id="refs" class="refs" style="gap:32px">
+<p class="eyebrow">REFERENCES (FULL CITATIONS IN THE READINGS POST)</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 48px">
+<p>Asgari et al. (2024). JMIR Medical Informatics, 12, e55499.</p>
+<p>Kirschner et al. (2018). Int J Computer-Supported Collaborative Learning, 13(2), 213–233.</p>
+<p>Chandler &amp; Sweller (1991). Cognition and Instruction, 8(4), 293–332.</p>
+<p>Leppink et al. (2013). Behavior Research Methods, 45(4), 1058–1072.</p>
+<p>Chase &amp; Simon (1973). Cognitive Psychology, 4(1), 55–81.</p>
+<p>Miller (1956). Psychological Review, 63(2), 81–97.</p>
+<p>Cowan (2001). Behavioral and Brain Sciences, 24(1), 87–114.</p>
+<p>Mousavi, Low &amp; Sweller (1995). J Educational Psychology, 87(2), 319–334.</p>
+<p>de Jong (2010). Instructional Science, 38(2), 105–134.</p>
+<p>Paas (1992). J Educational Psychology, 84(4), 429–434.</p>
+<p>Kalyuga (2011). Educational Psychology Review, 23(1), 1–19.</p>
+<p>Pachunka et al. (2019). Proceedings of HICSS 52.</p>
+<p>Kalyuga, Ayres, Chandler &amp; Sweller (2003). Educational Psychologist, 38(1), 23–31.</p>
+<p>Seto et al. (2012). JMIR, 14(1), e31.</p>
+<p>Sweller (1988). Cognitive Science, 12(2), 257–285.</p>
+<p>Ware et al. (2020). JMIR, 22(2), e16538.</p>
+<p>Sweller, van Merriënboer &amp; Paas (2019). Educational Psychology Review, 31(2), 261–292.</p>
+<p>Zayim et al. (2023). Stud Health Technol Inform, 309, 262–266.</p>
+<p>van Merriënboer &amp; Sweller (2010). Medical Education, 44(1), 85–93.</p>
+</div>
+
+</section>
+</div>
+<div id="hint">← → or clicker to move · F full screen · N speaker notes</div>
+<div id="live-dot">CONNECTING…</div>
+<div id="np"><div class="meta"><span id="np-pos"></span><span id="np-clock"></span></div><h1 id="np-title"></h1><div class="note" id="np-note"></div><div class="next" id="np-next"></div><div class="btns"><button id="np-prev">← Back</button><button id="np-fwd">Next →</button></div></div>
 <script>
-  var TOPIC = "had5747-clt-7f3k9q2xw8";
-  var screens = document.querySelectorAll(".screen"), cur = 0;
-  var pos = document.getElementById("pos");
-  function show(i) {
-    cur = Math.max(0, Math.min(screens.length - 1, i));
-    screens.forEach(function (s, k) { s.className = "screen" + (k === cur ? " on" : ""); });
-    pos.textContent = (cur + 1) + " / " + screens.length;
-  }
-  document.addEventListener("keydown", function (e) {
-    if (["ArrowRight", "PageDown", " ", "Enter"].indexOf(e.key) >= 0) { e.preventDefault(); show(cur + 1); }
-    else if (["ArrowLeft", "PageUp", "Backspace"].indexOf(e.key) >= 0) { e.preventDefault(); show(cur - 1); }
-    else if (e.key === "f" || e.key === "F") { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function(){}); else document.exitFullscreen(); }
-    else if (e.key === "r" || e.key === "R") { reset(); }
-  });
-  document.addEventListener("click", function (e) { show(e.clientX < window.innerWidth / 3 ? cur - 1 : cur + 1); });
+var NOTES = ["~30 sec. Good morning. Last class of the term, 9 a.m., final presentation, so I want to start by apologizing to your working memory.\n\nHere’s a story to hold onto. It’s 8:04 a.m. somewhere in Toronto. A man with heart failure steps on his scale, and his phone buzzes with a message from his care team. Whether he does the right thing next depends partly on his heart, and partly on how much his brain can hold at that moment. That second part is what this theory is about. Keep him in mind. We’re coming back to him.", "~40 sec. Say: Before we go further, I need data. Please scan this now. It’s anonymous, and no, I’m not grading you.\n\n[Wait about 20 seconds.]\n\nFor the next twenty minutes you’re my study participants. Hold onto this scale, because later I’m going to criticize it. That’s not a bait and switch, it’s a teaching strategy.\n\nFallback if the poll fails: fingers, 1 to 9.", "~1 min. Say only: Eyes up. Go.\n\n[The letters disappear on their own about 6 seconds after this slide appears. Going back and forward again restarts it.]\n\nPens down. Hands up if you got all sixteen. … Eight? … Five?\n\nIf the countdown doesn’t run (PDF or PowerPoint), count down out loud and click to the next slide.", "~1 min. [Pause and let them see it.]\n\nEasier now, right? If you live in Toronto, you had five things to remember, not sixteen. If you fly in from LA like me, LCBO looks like a typo.\n\nSame letters, different load, because of what was already in your head. That’s the whole theory in one demo. Everything after this is detail.", "~1 min. This theory didn’t start in health care. It started in a math classroom in Sydney.\n\nJohn Sweller was watching students solve algebra problems. They got the answers. They just didn’t learn anything. Every teacher in this room has met that student. Some of us were that student.\n\nHis explanation: the solving was using up the space they needed for learning. His fix sounds almost too simple: show people worked examples first. Which, for the record, is why I showed you a demo before any definitions.", "~1 min. The shortcut I use: intrinsic is how hard the thing is. Extraneous is how hard we made it. Germane is the work of actually learning it.\n\nDesigners can’t do much about the first one. They can do a lot about the second, and they usually make it worse.\n\nLook at the assumptions at the bottom. Two of them are going to get into trouble later.", "~1 min. The theory kept growing. Each new effect is a prediction a designer can test.\n\nIf you’ve ever built IKEA furniture with the words on one page and the picture on another, you’ve lived the split-attention effect.\n\nThe one I want you to remember is expertise reversal. Help that saves a beginner gets in an expert’s way. Think of an app tutorial: lovely on day one, unbearable on day forty. Our 8:04 patient on his first week and his fifth year need different messages.\n\nAnd around 2010, germane load got … renegotiated. Hold that thought.\n\n[If short on time: skip the last row.]", "~1 min. Back to our patient. It’s 8:04. You are him. This just arrived.\n\n[Silence for about 15 seconds.]\n\nWhat should you do? … Okay, rate your effort.\n\nIf you read Italian, please keep a straight face. You’re ruining my data.\n\n[Don’t translate yet.]", "~45 sec. Same morning, same message. Rate it.\n\n[After they rate.] Nothing about the task changed. Only the language did.\n\nFor a lot of patients in this city, the English version is the one that feels the way the Italian one just felt to you.", "~1 min. Now it’s in a language you read, but the decision has more moving parts. Rate it.\n\nDoes anyone want to tell me what he should do? [Let one person try.]\n\nIf you hesitated, or reread it, that’s the point. Imagine doing this before your coffee, and short of breath.\n\n(Demo message only, not clinical advice.)", "[Live results.] Let’s see what you did. Read the averages out loud. I’d expect alert 1 highest, alert 2 lowest, alert 3 in the middle. If not, great: now we have something to discuss. Did anyone who reads Italian rate alert 1 low? That’s a schema doing its job, same as LCBO.", "~1.5 min. The takeaway: one kind of load we can fix with design. The other we can only manage. Knowing which one you’re looking at is most of the battle.", "~1.5 min. There’s a third way to waste someone’s working memory, and it’s my favourite because it’s everywhere.\n\nPicture our patient’s app saying “Status R2,” with what R2 means living somewhere else on the screen. Now he’s holding R2 in his head while he hunts. The hunting is pure waste.\n\nHis nurse gets this too, on top of everything else: reading the alert while charting, while someone asks her a question from the doorway.\n\nThe modality point is the hopeful one: a voice prompt could carry some of the load through the ears instead of the eyes.\n\nQuick one for the room: where have you seen an R2 in a system you use? [Take one answer. Quercus and ACORN are fair game.]", "~1.5 min. So, is any of this true? The design effects: yes, about as well replicated as anything in educational psychology.\n\nThe constructs are messier. Remember Popper from our first class, and his complaint that a theory that explains everything risks nothing? Germane load has that problem. You learned? Lots of germane load. You didn’t? Not enough. It’s the “it’s complicated” relationship status of constructs. That criticism is why it got renegotiated.\n\nAnd measurement: you’ve been using it. One number, self-reported, at nine in the morning. I rest my case.", "~45 sec. [Cuttable. If short on time, skip and say the gap line on the next slide.]\n\nHealth informatics has mostly used this theory to talk about clinicians, which makes sense. EHRs are a load all of their own.\n\nBut it’s mostly been used to score workload after the fact, not to predict anything ahead of time. And when I went looking for our 8:04 patient, someone managing a condition at home, I found almost nothing.", "~1 min. This is where my research lives. Our 8:04 patient is exactly who Medly was built for, and my PhD is about what happens when his message is translated by AI.\n\nWhat I like about CLT here is that it lets me be wrong. Look at the middle card. If the effort ratings drop and his behaviour doesn’t change, then load wasn’t the problem. It might be trust, or something else. Popper would be proud. My committee, less so.", "~1 min. One more challenge, and this one comes from my other job, as a counselor.\n\n[In your own words, 2–3 sentences: a client who couldn’t answer one open question on a hard day, but could answer three short ones. No identifying details.]\n\nSweller’s students were sitting calmly in a classroom. Our 8:04 patient is short of breath and scared. His workspace is smaller that morning than it was the day before.\n\nThat’s something health informatics could give back to the theory, instead of only borrowing from it.", "~45 sec. Since this is our last class, I wanted to show how this theory talks to the ones you all presented. [Point to two or three, not all six. Look at the classmate when you name their theory.]\n\nJunoh’s attention theories decide what even gets into the room. Abhishek’s distributed cognition is the reminder that our patient doesn’t carry the load alone: his wife, his pillbox and his nurse carry some of it. And Victorine’s TAM was measuring load all along. It just called it ease of use.\n\n[If short on time, name only Junoh and Abhishek.]", "~30 sec. If you forget everything else from today, take a photo of this slide. [Pause. Some people will actually do it.]\n\nFive questions. None of them needs a theory degree, and every one of them would have changed the message our 8:04 patient got.", "~4–5 min. Your turn to carry some load. Turn to a neighbour, pick one, two minutes.\n\n[Time it. Then take two or three shares.]\n\nFollow-ups if needed:\nQ1: Who pays for it: the patient, the clinician, or the admin staff? (Usually whoever has the least power.)\nQ2: In Gregor’s terms, the design effects still work as a theory for design and action, even if germane load is shaky.\nQ3: What would expertise reversal predict for a patient in year five?\n\nClose: So, who carries the load? Right now, too often, it’s the patient at 8:04. Our job is to make that message easier to carry. Thank you.", "Leave this up during questions. The readings and the Sweller video are in the post I sent.\n\nLIKELY QUESTIONS\n\nWhich of Gregor’s types is CLT?\nMainly Type IV, explanation and prediction: it names causes (working memory limits) and makes testable predictions (worked examples beat problem solving for novices). Its design effects also work as Type V, design and action.\n\nIs CLT falsifiable?\nThe design effects are: each predicts that one format beats another, and some studies find no effect. Germane load, as first defined, wasn’t, because it could explain any result after the fact. That’s why it was folded into intrinsic load around 2010–11.\n\nWhy patients and not clinicians?\nMost HI work on CLT is about clinicians and EHRs. Remote monitoring shifts decisions to patients at home, often under stress and sometimes in a second language, and that side is almost unstudied.\n\nHow would you measure load in a real RPM study?\nNot with the rating scale alone. I’d pair it with behaviour: whether the patient took the right action after an alert, and how long it took. Leppink’s 2013 scale tries to measure the load types separately.\n\nIsn’t language just a translation-quality problem?\nPartly. CLT adds a mechanism: even an accurate translation can carry more load if it’s not the language the patient thinks in. And if lowering load doesn’t change behaviour, that points to trust or something else, not load.\n\nHow is this different from attention theories?\nAttention is about what gets selected. CLT is about what happens once it’s in working memory and whether there’s room to process it. They’re neighbours, not rivals."];
+var TITLES = ["Who carries the load?", "Three times today, rate your mental effort", "DEMO 1 · YOU HAVE 5 SECONDS", "DEMO 1 · REVEAL", "Born in 1980s Australia, from a puzzle about problem solving", "Three loads compete for one small workspace", "From one finding to a family of design effects", "DEMO 2 · ALERT 1 OF 3", "DEMO 2 · ALERT 2 OF 3", "DEMO 2 · ALERT 3 OF 3", "Your mental effort, live", "Two ways to raise the load", "When information competes for the same workspace", "Strong design effects, contested constructs", "Mostly about clinicians, mostly measured after the fact", "Multilingual remote patient monitoring", "Is working memory capacity really fixed?", "Load shows up in almost everything we’ve heard", "Five questions to ask of any health system you build", "Pick one question", "REFERENCES (FULL CITATIONS IN THE READINGS POST)"];
+var TOPIC = "had5747-clt-7f3k9q2xw8";
+var isNotes = location.search.indexOf("notes") >= 0;
+var bc = null; try { bc = new BroadcastChannel("clt-deck"); } catch (e) {}
+var slides = document.querySelectorAll("#stage > section");
+var cur = 0;
 
-  // Votes: only those cast after this page was opened (or after pressing R) are counted.
-  var since = Math.floor(Date.now() / 1000) - 60;
-  try { var saved = Number(localStorage.getItem("clt-reset") || 0); if (saved > since) since = saved; } catch (e) {}
-  var votes = {1:{}, 2:{}, 3:{}}, view = {};
-  var cols = document.getElementById("cols");
+function fit() {
+  var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  document.getElementById("stage").style.transform = "translate(-50%,-50%) scale(" + s + ")";
+}
+window.addEventListener("resize", fit); fit();
+
+function show(i, fromRemote) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach(function (s, k) { s.classList.toggle("active", k === cur); });
+  try { history.replaceState(null, "", "#" + (cur + 1) + (isNotes ? "" : "")); } catch (e) {}
+  if (slides[cur].id === "memorize" && !isNotes) startCountdown();
+  renderNotes();
+  if (bc && !fromRemote) bc.postMessage({ go: cur });
+}
+function renderNotes() {
+  if (!isNotes) return;
+  document.getElementById("np-pos").textContent = "Slide " + (cur + 1) + " of " + slides.length;
+  document.getElementById("np-title").textContent = TITLES[cur] || "";
+  document.getElementById("np-note").textContent = NOTES[cur] || "";
+  document.getElementById("np-next").textContent = cur + 1 < slides.length ? "Next: " + TITLES[cur + 1] : "End";
+}
+if (bc) bc.onmessage = function (e) { if (e.data && typeof e.data.go === "number" && e.data.go !== cur) show(e.data.go, true); };
+
+document.addEventListener("keydown", function (e) {
+  var k = e.key;
+  if (["ArrowRight","ArrowDown","PageDown"," ","Enter"].indexOf(k) >= 0) { e.preventDefault(); show(cur + 1); }
+  else if (["ArrowLeft","ArrowUp","PageUp","Backspace"].indexOf(k) >= 0) { e.preventDefault(); show(cur - 1); }
+  else if (k === "Home") show(0);
+  else if (k === "End") show(slides.length - 1);
+  else if (k === "f" || k === "F") { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function(){}); else document.exitFullscreen(); }
+  else if (k === "n" || k === "N") { window.open(location.pathname + "?notes#" + (cur + 1), "clt-notes", "width=900,height=700"); }
+  else if (k === "r" || k === "R") { resetVotes(); }
+});
+if (!isNotes) document.getElementById("stage").addEventListener("click", function (e) { show(e.clientX < window.innerWidth / 4 ? cur - 1 : cur + 1); });
+document.getElementById("np-prev").onclick = function () { show(cur - 1); };
+document.getElementById("np-fwd").onclick = function () { show(cur + 1); };
+setTimeout(function () { document.getElementById("hint").style.opacity = "0"; }, 8000);
+
+if (isNotes) {
+  document.body.classList.add("notes");
+  var t0 = Date.now();
+  setInterval(function () { var s = Math.floor((Date.now() - t0) / 1000); document.getElementById("np-clock").textContent = "Elapsed " + Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }, 1000);
+}
+
+// countdown demo
+var cdTimer = null;
+function startCountdown() {
+  var L = document.getElementById("cd-letters"), C = document.getElementById("cd-count"), M = document.getElementById("cd-msg"), F = document.getElementById("cd-fill");
+  if (!L) return;
+  clearTimeout(cdTimer); cancelAnimationFrame(cdTimer);
+  L.style.opacity = "1"; C.textContent = "5"; F.style.transform = "scaleX(1)";
+  M.textContent = "Memorize these letters in order"; M.style.color = "#BAC2CC"; M.style.fontSize = "40px";
+  var total = 5000, start;
+  function tick() {
+    if (slides[cur].id !== "memorize") return;
+    var left = Math.max(0, total - (Date.now() - start));
+    C.textContent = Math.ceil(left / 1000); F.style.transform = "scaleX(" + (left / total) + ")";
+    if (left > 0) cdTimer = requestAnimationFrame(tick);
+    else { L.style.opacity = "0"; C.textContent = ""; M.textContent = "Now write down as many as you can, in order"; M.style.color = "#F5EFE3"; M.style.fontSize = "48px"; }
+  }
+  cdTimer = setTimeout(function () { start = Date.now(); tick(); }, 1200);
+}
+
+// live votes
+var since = Math.floor(Date.now() / 1000) - 60;
+try { var saved = Number(localStorage.getItem("clt-reset") || 0); if (saved > since) since = saved; } catch (e) {}
+var votes = {1:{},2:{},3:{}}, view = {};
+var cols = document.getElementById("cols");
+if (cols) [1,2,3].forEach(function (a) {
+  var col = document.createElement("div"); col.className = "col";
+  var h = document.createElement("h2"); h.className = "al"; h.textContent = "ALERT " + a; col.appendChild(h);
+  var mean = document.createElement("div"); mean.className = "mean"; mean.textContent = "–"; col.appendChild(mean);
+  var n = document.createElement("div"); n.className = "n"; col.appendChild(n);
+  var bars = document.createElement("div"); bars.className = "bars"; col.appendChild(bars);
+  var axis = document.createElement("div"); axis.className = "axis"; col.appendChild(axis);
+  var list = [];
+  for (var v = 1; v <= 9; v++) { var b = document.createElement("div"); b.className = "bar"; bars.appendChild(b); list.push(b); var sp = document.createElement("span"); sp.textContent = v; axis.appendChild(sp); }
+  view[a] = { mean: mean, n: n, bars: list };
+  cols.appendChild(col);
+});
+function render() {
   [1,2,3].forEach(function (a) {
-    var col = document.createElement("div"); col.className = "col";
-    var h = document.createElement("h2"); h.textContent = "ALERT " + a; col.appendChild(h);
-    var mean = document.createElement("div"); mean.className = "mean"; mean.textContent = "–"; col.appendChild(mean);
-    var n = document.createElement("div"); n.className = "n"; col.appendChild(n);
-    var bars = document.createElement("div"); bars.className = "bars"; col.appendChild(bars);
-    var axis = document.createElement("div"); axis.className = "axis"; col.appendChild(axis);
-    var list = [];
-    for (var v = 1; v <= 9; v++) {
-      var b = document.createElement("div"); b.className = "bar"; bars.appendChild(b); list.push(b);
-      var s = document.createElement("span"); s.textContent = v; axis.appendChild(s);
-    }
-    view[a] = { mean: mean, n: n, bars: list };
-    cols.appendChild(col);
-  });
-  function render() {
-    [1,2,3].forEach(function (a) {
-      var counts = [0,0,0,0,0,0,0,0,0], sum = 0, total = 0;
-      Object.keys(votes[a]).forEach(function (c) { var v = votes[a][c]; counts[v-1]++; sum += v; total++; });
-      var max = Math.max.apply(null, counts.concat([1]));
-      view[a].bars.forEach(function (b, i) { b.style.height = Math.max(2, Math.round(100 * counts[i] / max)) + "%"; });
+    var counts = [0,0,0,0,0,0,0,0,0], sum = 0, total = 0;
+    Object.keys(votes[a]).forEach(function (c) { var v = votes[a][c]; counts[v-1]++; sum += v; total++; });
+    var max = Math.max.apply(null, counts.concat([1]));
+    if (view[a]) {
+      view[a].bars.forEach(function (b, i) { b.style.height = Math.max(3, Math.round(300 * counts[i] / max)) + "px"; });
       view[a].mean.textContent = total ? (sum / total).toFixed(1) : "–";
       view[a].n.textContent = total + (total === 1 ? " response" : " responses");
-      var c = document.querySelector('.count[data-a="' + a + '"]');
-      if (c) c.textContent = total ? "· " + total + " in" : "";
-    });
-  }
-  function reset() {
-    since = Math.floor(Date.now() / 1000);
-    try { localStorage.setItem("clt-reset", String(since)); } catch (e) {}
-    votes = {1:{}, 2:{}, 3:{}}; render();
-  }
-  function take(msg) {
-    if (!msg || msg.event !== "message" || msg.time < since) return;
-    var d; try { d = JSON.parse(msg.message); } catch (e) { return; }
-    var a = Number(d.a), v = Number(d.v), c = String(d.c || "").slice(0, 20);
-    if (!(a >= 1 && a <= 3 && v >= 1 && v <= 9 && v % 1 === 0 && c)) return;
-    votes[a][c] = v; render();
-  }
-  var live = document.getElementById("live");
-  var es = new EventSource("https://ntfy.sh/" + TOPIC + "/sse?since=12h");
-  es.onopen = function () { live.textContent = "● LIVE"; };
-  es.onerror = function () { live.textContent = "RECONNECTING…"; };
-  es.onmessage = function (e) { try { take(JSON.parse(e.data)); } catch (err) {} };
-  show(0); render();
+    }
+    document.querySelectorAll('.count[data-a="' + a + '"]').forEach(function (c) { c.textContent = total ? "· " + total + " in" : ""; });
+  });
+}
+function resetVotes() { since = Math.floor(Date.now() / 1000); try { localStorage.setItem("clt-reset", String(since)); } catch (e) {} votes = {1:{},2:{},3:{}}; render(); }
+function take(msg) {
+  if (!msg || msg.event !== "message" || msg.time < since) return;
+  var d; try { d = JSON.parse(msg.message); } catch (e) { return; }
+  var a = Number(d.a), v = Number(d.v), c = String(d.c || "").slice(0, 20);
+  if (!(a >= 1 && a <= 3 && v >= 1 && v <= 9 && v % 1 === 0 && c)) return;
+  votes[a][c] = v; render();
+}
+if (!isNotes) {
+  var dot = document.getElementById("live-dot");
+  try {
+    var es = new EventSource("https://ntfy.sh/" + TOPIC + "/sse?since=12h");
+    es.onopen = function () { dot.textContent = "● POLL LIVE"; };
+    es.onerror = function () { dot.textContent = "POLL RECONNECTING…"; };
+    es.onmessage = function (e) { try { take(JSON.parse(e.data)); } catch (err) {} };
+  } catch (e) { dot.textContent = "POLL OFFLINE"; }
+}
+
+var start = parseInt((location.hash || "").slice(1), 10);
+show(isNaN(start) ? 0 : start - 1, true);
+render();
 </script>
 </body>
 </html>
